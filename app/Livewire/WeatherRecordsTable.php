@@ -51,6 +51,7 @@ class WeatherRecordsTable extends DataTableComponent
     public function builder(): Builder
     {
         return WeatherRecord::query()
+            ->orderBy('recorded_at', 'DESC')
             ->with('city');
     }
 
@@ -169,8 +170,8 @@ class WeatherRecordsTable extends DataTableComponent
             foreach ($records as $record) {
                 fputcsv($file, [
                     $record->id,
-                    $record->city->name,
-                    $record->city->state,
+                    $record->{'city.name'},
+                    $record->{'city.state'},
                     number_format($record->temperature, 2, ',', '.'),
                     number_format($record->feels_like, 2, ',', '.'),
                     number_format($record->temp_min, 2, ',', '.'),
