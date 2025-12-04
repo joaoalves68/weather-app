@@ -13,6 +13,7 @@ class DatabaseSeeder extends Seeder
             'name' => 'Admin',
             'email' => 'admin@app.com',
             'password' => bcrypt('password'),
+            'two_factor_confirmed_at' => null
         ]);
 
         $this->call(CitySeeder::class);
