@@ -1,8 +1,5 @@
-@if($selectedRecord)
+@if($this->selectedRecord)
 <div
-    x-data="{ show: @entangle('selectedRecordId') }"
-    x-show="show"
-    x-cloak
     class="fixed inset-0 z-50 overflow-y-auto"
     aria-labelledby="modal-title"
     role="dialog"
@@ -10,31 +7,15 @@
 >
     <!-- Backdrop -->
     <div
-        x-show="show"
-        x-transition:enter="ease-out duration-300"
-        x-transition:enter-start="opacity-0"
-        x-transition:enter-end="opacity-100"
-        x-transition:leave="ease-in duration-200"
-        x-transition:leave-start="opacity-100"
-        x-transition:leave-end="opacity-0"
         class="fixed inset-0 bg-gray-900/75 dark:bg-black/90 backdrop-blur-sm transition-opacity"
         wire:click="closeModal"
     ></div>
 
     <!-- Modal Content -->
     <div class="flex min-h-full items-center justify-center p-4">
-        <div
-            x-show="show"
-            x-transition:enter="ease-out duration-300"
-            x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
-            x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
-            x-transition:leave="ease-in duration-200"
-            x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
-            x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
-            class="relative transform overflow-hidden rounded-2xl bg-white dark:bg-gray-800 shadow-2xl transition-all w-full max-w-2xl"
-        >
+        <div class="relative transform overflow-hidden rounded-2xl bg-white dark:bg-gray-800 shadow-2xl transition-all w-full max-w-2xl">
             <!-- Header com Gradiente -->
-            <div class="relative bg-gradient-to-br {{ $selectedRecord->background_gradient }} p-8 text-white">
+            <div class="relative bg-gradient-to-br {{ $this->selectedRecord->background_gradient }} p-8 text-white">
                 <!-- Botão Fechar -->
                 <button
                     wire:click="closeModal"
@@ -47,15 +28,15 @@
 
                 <!-- Cidade e Data -->
                 <div class="mb-8">
-                    <h2 class="text-3xl font-bold">{{ $selectedRecord->city->name }}</h2>
+                    <h2 class="text-3xl font-bold">{{ $this->selectedRecord->city->name }}</h2>
                     <p class="text-white/80 mt-1 flex items-center gap-2">
                         <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                             <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd" />
                         </svg>
-                        {{ $selectedRecord->recorded_at->format('d/m/Y') }}
+                        {{ $this->selectedRecord->recorded_at->format('d/m/Y') }}
                         -
-                        {{ $selectedRecord->recorded_at->format('H:i') }}
-                        ({{ $selectedRecord->period }})
+                        {{ $this->selectedRecord->recorded_at->format('H:i') }}
+                        ({{ $this->selectedRecord->period }})
                     </p>
                 </div>
 
@@ -63,23 +44,23 @@
                 <div class="flex items-center justify-between">
                     <div>
                         <div class="text-7xl font-bold">
-                            {{ number_format($selectedRecord->temperature, 1, ',', '.') }}°C
+                            {{ number_format($this->selectedRecord->temperature, 1, ',', '.') }}°C
                         </div>
                         <div class="text-xl mt-2 text-white/90">
-                            Sensação: {{ number_format($selectedRecord->feels_like, 1, ',', '.') }}°C
+                            Sensação: {{ number_format($this->selectedRecord->feels_like, 1, ',', '.') }}°C
                         </div>
                     </div>
 
                     <!-- Ícone Grande -->
                     <div class="text-8xl drop-shadow-2xl">
-                        {{ $selectedRecord->weather_emoji }}
+                        {{ $this->selectedRecord->weather_emoji }}
                     </div>
                 </div>
 
                 <!-- Condição -->
                 <div class="mt-4">
-                    <p class="text-2xl font-semibold">{{ $selectedRecord->weather_main_translated }}</p>
-                    <p class="text-white/80 capitalize">{{ $selectedRecord->weather_description }}</p>
+                    <p class="text-2xl font-semibold">{{ $this->selectedRecord->weather_main_translated }}</p>
+                    <p class="text-white/80 capitalize">{{ $this->selectedRecord->weather_description }}</p>
                 </div>
             </div>
 
@@ -97,11 +78,11 @@
                         </div>
                         <div class="text-gray-900 dark:text-gray-100">
                             <span class="text-blue-600 dark:text-blue-400 font-semibold">
-                                ↓ {{ number_format($selectedRecord->temp_min, 1, ',', '.') }}°C
+                                ↓ {{ number_format($this->selectedRecord->temp_min, 1, ',', '.') }}°C
                             </span>
                             <br>
                             <span class="text-red-600 dark:text-red-400 font-semibold">
-                                ↑ {{ number_format($selectedRecord->temp_max, 1, ',', '.') }}°C
+                                ↑ {{ number_format($this->selectedRecord->temp_max, 1, ',', '.') }}°C
                             </span>
                         </div>
                     </div>
@@ -115,7 +96,7 @@
                             Umidade
                         </div>
                         <div class="text-2xl font-bold text-gray-900 dark:text-gray-100">
-                            {{ $selectedRecord->humidity }}%
+                            {{ $this->selectedRecord->humidity }}%
                         </div>
                     </div>
 
@@ -128,7 +109,7 @@
                             Pressão
                         </div>
                         <div class="text-2xl font-bold text-gray-900 dark:text-gray-100">
-                            {{ $selectedRecord->pressure }} <span class="text-sm font-normal">hPa</span>
+                            {{ $this->selectedRecord->pressure }} <span class="text-sm font-normal">hPa</span>
                         </div>
                     </div>
 
@@ -141,10 +122,10 @@
                             Vento
                         </div>
                         <div class="text-2xl font-bold text-gray-900 dark:text-gray-100">
-                            {{ number_format($selectedRecord->wind_speed, 1, ',', '.') }} <span class="text-sm font-normal">m/s</span>
+                            {{ number_format($this->selectedRecord->wind_speed, 1, ',', '.') }} <span class="text-sm font-normal">m/s</span>
                         </div>
                         <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                            {{ $selectedRecord->wind_direction_name }} ({{ $selectedRecord->wind_deg }}°)
+                            {{ $this->selectedRecord->wind_direction_name }} ({{ $this->selectedRecord->wind_deg }}°)
                         </div>
                     </div>
 
@@ -157,7 +138,7 @@
                             Nebulosidade
                         </div>
                         <div class="text-2xl font-bold text-gray-900 dark:text-gray-100">
-                            {{ $selectedRecord->clouds }}%
+                            {{ $this->selectedRecord->clouds }}%
                         </div>
                     </div>
                 </div>

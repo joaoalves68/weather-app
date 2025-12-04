@@ -32,10 +32,12 @@ class WeatherRecordsTable extends DataTableComponent
         // Desabilitar column select (já que temos poucas colunas)
         $this->setColumnSelectDisabled();
 
-        // Configurar exportação
         $this->setConfigurableAreas([
             'toolbar-left-start' => [
                 'livewire.weather-records-table-toolbar', [],
+            ],
+            'after-wrapper' => [
+                'livewire.components.weather-modal', [],
             ],
         ]);
     }
@@ -98,9 +100,9 @@ class WeatherRecordsTable extends DataTableComponent
                 })
                 ->html(),
 
-            // Column::make('Ações')
-            //     ->format(fn($value, $row) => view('livewire.partials.actions-column', ['recordId' => $row->id])->render())
-            //     ->html(),
+            Column::make('Ações', 'id')
+                ->format(fn($value, $row) => view('livewire.partials.actions-column', ['recordId' => $row->id])->render())
+                ->html(),
         ];
     }
 

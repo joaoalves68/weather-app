@@ -23,6 +23,5 @@
         </div>
     </div>
 
-    <!-- Modal -->
     @include('livewire.components.weather-modal')
 </div>
