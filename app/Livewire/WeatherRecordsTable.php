@@ -36,6 +36,9 @@ class WeatherRecordsTable extends DataTableComponent
             'toolbar-left-start' => [
                 'livewire.weather-records-table-toolbar', [],
             ],
+            'before-wrapper' => [
+                'livewire.weather-records-table-header', [],
+            ],
             'after-wrapper' => [
                 'livewire.components.weather-modal', [],
             ],
