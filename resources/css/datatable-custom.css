@@ -1,0 +1,90 @@
+/* Customização Laravel Livewire Tables */
+.laravel-livewire-table {
+    @apply w-full;
+}
+
+/* Filtros */
+.laravel-livewire-table .filters-container {
+    @apply bg-gray-50 dark:bg-gray-700 p-4 rounded-lg mb-4 border border-gray-200 dark:border-gray-600;
+}
+
+.laravel-livewire-table .filter-wrapper {
+    @apply flex flex-col md:flex-row gap-4 items-start md:items-end;
+}
+
+.laravel-livewire-table .filter-item {
+    @apply flex-1 min-w-[200px];
+}
+
+.laravel-livewire-table .filter-label {
+    @apply block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2;
+}
+
+.laravel-livewire-table .filter-select {
+    @apply w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-gray-100 transition-colors;
+}
+
+/* Busca */
+.laravel-livewire-table .search-wrapper {
+    @apply mb-4;
+}
+
+.laravel-livewire-table .search-input {
+    @apply w-full md:w-96 px-4 py-2.5 pl-10 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-gray-100 transition-colors;
+}
+
+/* Toolbar */
+.laravel-livewire-table .toolbar {
+    @apply flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-4 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg border border-gray-200 dark:border-gray-600;
+}
+
+/* Pills */
+.laravel-livewire-table .pills-container {
+    @apply flex flex-wrap gap-2 mb-4;
+}
+
+.laravel-livewire-table .pill {
+    @apply inline-flex items-center gap-2 px-3 py-1.5 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-sm font-medium rounded-full;
+}
+
+/* Tabela */
+.laravel-livewire-table table {
+    @apply w-full;
+}
+
+.laravel-livewire-table thead {
+    @apply bg-gray-100 dark:bg-gray-700 border-b-2 border-gray-200 dark:border-gray-600;
+}
+
+.laravel-livewire-table th {
+    @apply px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider;
+}
+
+.laravel-livewire-table tbody tr {
+    @apply border-b border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors;
+}
+
+.laravel-livewire-table td {
+    @apply px-6 py-4;
+}
+
+/* Paginação */
+.laravel-livewire-table .pagination-wrapper {
+    @apply flex flex-col md:flex-row justify-between items-center gap-4 p-4 bg-gray-50 dark:bg-gray-700 rounded-b-lg border-t border-gray-200 dark:border-gray-600;
+}
+
+.laravel-livewire-table .pagination-info {
+    @apply text-sm text-gray-700 dark:text-gray-300;
+}
+
+.laravel-livewire-table .pagination-buttons {
+    @apply flex items-center gap-2;
+}
+
+.laravel-livewire-table .pagination-button {
+    @apply px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors;
+}
+
+.laravel-livewire-table .pagination-button.active {
+    @apply bg-blue-600 text-white border-blue-600 hover:bg-blue-700;
+}

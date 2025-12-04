@@ -10,6 +10,8 @@ use Rappasoft\LaravelLivewireTables\Views\Filters\SelectFilter;
 
 class WeatherRecordsTable extends DataTableComponent
 {
+    public ?int $selectedRecordId = null;
+
     /**
      * Configure the datatable.
      */
@@ -19,15 +21,16 @@ class WeatherRecordsTable extends DataTableComponent
             ->setDefaultSort('recorded_at', 'desc')
             ->setSearchEnabled()
             ->setSearchDebounce(500)
-            ->setSearchPlaceholder('Buscar registros...')
+            ->setSearchPlaceholder('Buscar cidade, condição...')
             ->setPaginationEnabled()
-            ->setPerPageAccepted([10, 25, 50, 100])
+            ->setPerPageAccepted([10, 25, 50])
             ->setPerPage(25)
             ->setFiltersEnabled()
-            ->setColumnSelectEnabled()
-            ->setEagerLoadAllRelationsEnabled()
-            ->setSortingPillsEnabled()
-            ->setFilterPillsEnabled();
+            ->setFilterPillsEnabled()
+            ->setEagerLoadAllRelationsEnabled();
+
+        // Desabilitar column select (já que temos poucas colunas)
+        $this->setColumnSelectDisabled();
 
         // Configurar exportação
         $this->setConfigurableAreas([
@@ -52,75 +55,52 @@ class WeatherRecordsTable extends DataTableComponent
     public function columns(): array
     {
         return [
-            Column::make('ID', 'id')
-                ->sortable()
-                ->searchable(),
-
             Column::make('Cidade', 'city.name')
                 ->sortable()
-                ->searchable(),
-
-            Column::make('Estado', 'city.state')
-                ->sortable()
-                ->searchable(),
+                ->searchable()
+                ->format(function($value, $row) {
+                    return view('livewire.partials.city-column', [
+                        'city' => (object)[
+                            'name' => $row->{'city.name'},
+                            'state' => $row->{'city.state'},
+                        ],
+                        'record' => $row,
+                    ])->render();
+                })
+                ->html(),
 
             Column::make('Temperatura', 'temperature')
                 ->sortable()
                 ->searchable()
-                ->format(fn($value) => number_format($value, 1, ',', '.') . ' °C'),
-
-            Column::make('Sensação Térmica', 'feels_like')
-                ->sortable()
-                ->searchable()
-                ->format(fn($value) => number_format($value, 1, ',', '.') . ' °C'),
-
-            Column::make('Temp. Mín', 'temp_min')
-                ->sortable()
-                ->format(fn($value) => number_format($value, 1, ',', '.') . ' °C'),
-
-            Column::make('Temp. Máx', 'temp_max')
-                ->sortable()
-                ->format(fn($value) => number_format($value, 1, ',', '.') . ' °C'),
-
-            Column::make('Pressão', 'pressure')
-                ->sortable()
-                ->searchable()
-                ->format(fn($value) => $value . ' hPa'),
-
-            Column::make('Umidade', 'humidity')
-                ->sortable()
-                ->searchable()
-                ->format(fn($value) => $value . '%'),
+                ->format(function($value, $row) {
+                    return view('livewire.partials.temperature-column', [
+                        'temperature' => $value,
+                        'emoji' => $row->weather_emoji,
+                    ])->render();
+                })
+                ->html(),
 
             Column::make('Condição', 'weather_main')
                 ->sortable()
-                ->searchable(),
-
-            Column::make('Descrição', 'weather_description')
-                ->sortable()
-                ->searchable(),
-
-            Column::make('Vel. Vento', 'wind_speed')
-                ->sortable()
-                ->format(fn($value) => number_format($value, 1, ',', '.') . ' m/s'),
-
-            Column::make('Direção Vento', 'wind_deg')
-                ->sortable()
-                ->format(fn($value) => $value . '°'),
-
-            Column::make('Nuvens', 'clouds')
-                ->sortable()
-                ->format(fn($value) => $value . '%'),
+                ->searchable()
+                ->format(function($value, $row) {
+                    return $row->weather_main_translated;
+                }),
 
             Column::make('Data/Hora', 'recorded_at')
                 ->sortable()
                 ->searchable()
-                ->format(fn($value) => $value->format('d/m/Y H:i:s')),
+                ->format(function($value, $row) {
+                    return view('livewire.partials.datetime-column', [
+                        'datetime' => $value,
+                        'period' => $row->period,
+                    ])->render();
+                })
+                ->html(),
 
-            Column::make('Criado em', 'created_at')
-                ->sortable()
-                ->format(fn($value) => $value->format('d/m/Y H:i:s'))
-                ->hideIf(true), // Ocultar por padrão
+            // Column::make('Ações')
+            //     ->format(fn($value, $row) => view('livewire.partials.actions-column', ['recordId' => $row->id])->render())
+            //     ->html(),
         ];
     }
 
@@ -184,8 +164,8 @@ class WeatherRecordsTable extends DataTableComponent
             foreach ($records as $record) {
                 fputcsv($file, [
                     $record->id,
-                    $record->{'city.name'},
-                    $record->{'city.state'},
+                    $record->city->name,
+                    $record->city->state,
                     number_format($record->temperature, 2, ',', '.'),
                     number_format($record->feels_like, 2, ',', '.'),
                     number_format($record->temp_min, 2, ',', '.'),
@@ -205,5 +185,32 @@ class WeatherRecordsTable extends DataTableComponent
         };
 
         return response()->stream($callback, 200, $headers);
+    }
+
+    /**
+     * Abre o modal de detalhes.
+     */
+    public function openModal(int $recordId): void
+    {
+        $this->selectedRecordId = $recordId;
+    }
+
+    /**
+     * Fecha o modal.
+     */
+    public function closeModal(): void
+    {
+        $this->selectedRecordId = null;
+    }
+
+    /**
+     * Obtém o registro selecionado.
+     */
+    public function getSelectedRecordProperty(): ?WeatherRecord
+    {
+        if ($this->selectedRecordId) {
+            return WeatherRecord::with('city')->find($this->selectedRecordId);
+        }
+        return null;
     }
 }
