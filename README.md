@@ -34,7 +34,7 @@ Aplicação Laravel + Livewire para consumir a API OpenWeatherMap e exibir dados
 ### 1. Clonar o Repositório
 
 ```bash
-git clone https://github.com/seu-usuario/weather-map.git
+git clone git@github.com:joaoalves68/weather-app.git
 cd weather-map
 ```
 
