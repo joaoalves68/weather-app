@@ -21,7 +21,7 @@ class WeatherRecordsTable extends DataTableComponent
             ->setDefaultSort('recorded_at', 'desc')
             ->setSearchEnabled()
             ->setSearchDebounce(500)
-            ->setSearchPlaceholder('Buscar cidade, condição...')
+            ->setSearchPlaceholder('Buscar cidade, condição, temperatura, data...')
             ->setPaginationEnabled()
             ->setPerPageAccepted([10, 25, 50])
             ->setPerPage(25)
@@ -51,6 +51,7 @@ class WeatherRecordsTable extends DataTableComponent
     public function builder(): Builder
     {
         return WeatherRecord::query()
+            ->select('weather_records.*') // Selecionar todos os campos da tabela
             ->orderBy('recorded_at', 'DESC')
             ->with('city');
     }
@@ -88,7 +89,29 @@ class WeatherRecordsTable extends DataTableComponent
 
             Column::make('Condição', 'weather_main')
                 ->sortable()
-                ->searchable()
+                ->searchable(function(Builder $query, string $search) {
+                    // Mapa de traduções (pt-BR => EN)
+                    $translations = [
+                        'limpo' => 'Clear',
+                        'nublado' => 'Clouds',
+                        'chuva' => 'Rain',
+                        'garoa' => 'Drizzle',
+                        'tempestade' => 'Thunderstorm',
+                        'neve' => 'Snow',
+                        'névoa' => 'Mist',
+                        'neblina' => 'Fog',
+                    ];
+
+                    $searchLower = mb_strtolower($search, 'UTF-8');
+
+                    // Se a busca corresponde a uma tradução, buscar pelo valor em inglês
+                    if (isset($translations[$searchLower])) {
+                        $query->where('weather_main', $translations[$searchLower]);
+                    } else {
+                        // Senão, buscar normalmente (permite buscar "Clear", "Clouds", etc)
+                        $query->where('weather_main', 'LIKE', '%' . $search . '%');
+                    }
+                })
                 ->format(function($value, $row) {
                     return $row->weather_main_translated;
                 }),

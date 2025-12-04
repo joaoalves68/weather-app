@@ -32,6 +32,7 @@ class WeatherRecord extends Model
         'weather_emoji',
         'background_gradient',
         'weather_main_translated',
+        'weather_description_translated',
     ];
 
     protected function casts(): array
@@ -52,7 +53,7 @@ class WeatherRecord extends Model
      */
     public function getIsDayAttribute(): bool
     {
-        return str_ends_with($this->weather_icon, 'd');
+        return str_ends_with($this->weather_icon ?? '', 'd');
     }
 
     /**
@@ -60,7 +61,9 @@ class WeatherRecord extends Model
      */
     public function getPeriodAttribute(): string
     {
-        return $this->is_day ? 'Dia' : 'Noite';
+        $isDia = $this->is_day;
+
+        return $isDia ? 'Dia' : 'Noite';
     }
 
     /**
@@ -148,6 +151,87 @@ class WeatherRecord extends Model
             'Haze' => 'Neblina',
             default => $this->weather_main,
         };
+    }
+
+    /**
+     * Retorna a tradução da descrição climática.
+     */
+    public function getWeatherDescriptionTranslatedAttribute(): string
+    {
+        $translations = [
+            // Clear
+            'clear sky' => 'Céu limpo',
+
+            // Clouds
+            'few clouds' => 'Poucas nuvens',
+            'scattered clouds' => 'Nuvens dispersas',
+            'broken clouds' => 'Nuvens fragmentadas',
+            'overcast clouds' => 'Nublado',
+
+            // Rain
+            'light rain' => 'Chuva leve',
+            'moderate rain' => 'Chuva moderada',
+            'heavy intensity rain' => 'Chuva forte',
+            'very heavy rain' => 'Chuva muito forte',
+            'extreme rain' => 'Chuva extrema',
+            'freezing rain' => 'Chuva congelante',
+            'light intensity shower rain' => 'Pancada de chuva leve',
+            'shower rain' => 'Pancada de chuva',
+            'heavy intensity shower rain' => 'Pancada de chuva forte',
+            'ragged shower rain' => 'Pancada de chuva irregular',
+
+            // Drizzle
+            'light intensity drizzle' => 'Garoa leve',
+            'drizzle' => 'Garoa',
+            'heavy intensity drizzle' => 'Garoa forte',
+            'light intensity drizzle rain' => 'Garoa com chuva leve',
+            'drizzle rain' => 'Garoa com chuva',
+            'heavy intensity drizzle rain' => 'Garoa com chuva forte',
+            'shower rain and drizzle' => 'Pancada de chuva e garoa',
+            'heavy shower rain and drizzle' => 'Pancada forte de chuva e garoa',
+            'shower drizzle' => 'Pancada de garoa',
+
+            // Thunderstorm
+            'thunderstorm with light rain' => 'Tempestade com chuva leve',
+            'thunderstorm with rain' => 'Tempestade com chuva',
+            'thunderstorm with heavy rain' => 'Tempestade com chuva forte',
+            'light thunderstorm' => 'Tempestade leve',
+            'thunderstorm' => 'Tempestade',
+            'heavy thunderstorm' => 'Tempestade forte',
+            'ragged thunderstorm' => 'Tempestade irregular',
+            'thunderstorm with light drizzle' => 'Tempestade com garoa leve',
+            'thunderstorm with drizzle' => 'Tempestade com garoa',
+            'thunderstorm with heavy drizzle' => 'Tempestade com garoa forte',
+
+            // Snow
+            'light snow' => 'Neve leve',
+            'snow' => 'Neve',
+            'heavy snow' => 'Neve forte',
+            'sleet' => 'Granizo',
+            'light shower sleet' => 'Pancada de granizo leve',
+            'shower sleet' => 'Pancada de granizo',
+            'light rain and snow' => 'Chuva leve com neve',
+            'rain and snow' => 'Chuva com neve',
+            'light shower snow' => 'Pancada de neve leve',
+            'shower snow' => 'Pancada de neve',
+            'heavy shower snow' => 'Pancada de neve forte',
+
+            // Atmosphere
+            'mist' => 'Névoa',
+            'smoke' => 'Fumaça',
+            'haze' => 'Neblina',
+            'sand/dust whirls' => 'Redemoinhos de areia/poeira',
+            'fog' => 'Nevoeiro',
+            'sand' => 'Areia',
+            'dust' => 'Poeira',
+            'volcanic ash' => 'Cinza vulcânica',
+            'squalls' => 'Rajadas de vento',
+            'tornado' => 'Tornado',
+        ];
+
+        $descriptionLower = mb_strtolower($this->weather_description ?? '', 'UTF-8');
+
+        return $translations[$descriptionLower] ?? ucfirst($this->weather_description ?? '');
     }
 
     public function city(): BelongsTo

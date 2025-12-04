@@ -65,4 +65,5 @@ select:focus[data-flux-control] {
     @apply size-4;
 } */
 @import './datatable-custom.css';
+@import './livewire-tables-custom.css';
 

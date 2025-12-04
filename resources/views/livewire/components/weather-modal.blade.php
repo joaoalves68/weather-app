@@ -60,7 +60,7 @@
                 <!-- Condição -->
                 <div class="mt-4">
                     <p class="text-2xl font-semibold">{{ $this->selectedRecord->weather_main_translated }}</p>
-                    <p class="text-white/80 capitalize">{{ $this->selectedRecord->weather_description }}</p>
+                    <p class="text-white/80">{{ $this->selectedRecord->weather_description_translated }}</p>
                 </div>
             </div>
 

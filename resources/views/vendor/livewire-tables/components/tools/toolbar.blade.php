@@ -20,7 +20,7 @@
         @if ($this->hasConfigurableAreaFor('toolbar-left-start'))
             <div x-cloak x-show="!currentlyReorderingStatus" @class([
                 'mb-3 mb-md-0 input-group' => $isBootstrap,
-                'flex rounded-md shadow-sm' => $isTailwind,
+                'flex rounded-md' => $isTailwind,
             ])>
                 @include($this->getConfigurableAreaFor('toolbar-left-start'), $this->getParametersForConfigurableArea('toolbar-left-start'))
             </div>
