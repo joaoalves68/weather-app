@@ -19,6 +19,6 @@ class DatabaseSeeder extends Seeder
         );
 
         $this->call(CitySeeder::class);
-        $this->call(WeatherRecordsSeeder::class);
+        // $this->call(WeatherRecordsSeeder::class);
     }
 }

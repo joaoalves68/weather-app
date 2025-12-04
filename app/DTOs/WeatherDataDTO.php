@@ -49,7 +49,7 @@ class WeatherDataDTO
             windSpeed: $data['wind']['speed'] ?? 0.0,
             windDeg: $data['wind']['deg'] ?? 0,
             clouds: $data['clouds']['all'] ?? 0,
-            recordedAt: Carbon::createFromTimestamp($data['dt']),
+            recordedAt: Carbon::createFromTimestamp($data['dt'])->setTimezone('America/Sao_Paulo'),
         );
     }
 
